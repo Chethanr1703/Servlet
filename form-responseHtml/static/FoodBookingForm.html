@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+</head>
+<body>
+<h1>Food Booking forms</h1>
+
+<form action="food" method="post">
+    <div class="row mb-3">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">Phone number</label>
+        <div class="col-sm-3">
+            <input type="number" class="form-control" id="inputEmail3" name="phonenumber">
+        </div>
+    </div><br>
+    <div  class="row mb-3">
+        <div>
+            <label class="col-sm-2 col-form-label" for="">Select the Food</label>
+
+            <select  class="col-sm-3" aria-label="Default select example" name="food">
+                <option selected>Select the Food</option>
+                <option value="Dosa">Dosa</option>
+                <option value="Fried Rice">Fried Rice</option>
+                <option value="Ghee Rice">Ghee Rice</option>
+                <option value="Panner Rice">Paneer Rice</option>
+            </select>
+        </div>
+    </div>
+    <br>
+    <div class="row mb-3">
+        <label for="inputPassword3" class="col-sm-2 col-form-label">Address</label>
+        <div class="col-sm-3">
+            <input type="text" class="form-control" id="inputPassword3" name="address">
+        </div>
+    </div>
+    <div  class="row mb-3">
+        <div>
+            <label class="col-sm-2 col-form-label" for="">Mode Of Payment</label>
+
+            <select  class="col-sm-3" aria-label="Default select example" name="payment">
+                <option selected>Payment Type</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Cash">Cash On Delivery</option>
+
+            </select>
+        </div>
+    </div>
+    <br>
+    <div>
+        <textarea name="textarea" id="" cols="80" rows="10" ></textarea>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="radio" id="flexRadioDefault1" value="yes">
+        <label class="form-check-label" for="flexRadioDefault1">
+            Allow Cancellation
+        </label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="radio" name="radio" id="flexRadioDefault2" value="no" checked>
+        <label class="form-check-label" for="flexRadioDefault2">
+            No Cancellation
+        </label>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+</body>
+</html>
