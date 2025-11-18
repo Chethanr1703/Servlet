@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/form-responseHtml.iml" filepath="$PROJECT_DIR$/form-responseHtml.iml" />
+      <module fileurl="file://$PROJECT_DIR$/coffee-jsp.iml" filepath="$PROJECT_DIR$/coffee-jsp.iml" />
     </modules>
   </component>
 </project>
