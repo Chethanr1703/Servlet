@@ -1,4 +1,8 @@
-package com.xworkz.coffeejsp.cafeteria;
+package com.xworkz.coffeejsp.servlet;
+
+import com.xworkz.coffeejsp.dto.CafeteriaDTO;
+import com.xworkz.coffeejsp.service.CafeteriaService;
+import com.xworkz.coffeejsp.service.impl.CafeteriaServiceImpl;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -34,6 +38,12 @@ public class CafeteriaServlet extends HttpServlet {
 
         RequestDispatcher requestDispatcher = req.getRequestDispatcher("CafeteriaResult.jsp");
         requestDispatcher.forward(req,resp);
+
+        CafeteriaDTO cafeteriaDTO = new CafeteriaDTO(name,location,cafeteriaType,Double.parseDouble( price),franchise,owner,Long.parseLong(gst));
+        System.out.println("Cafeteria DTO is   :"+cafeteriaDTO);
+        CafeteriaService cafeteriaService = new CafeteriaServiceImpl();
+        cafeteriaService.validateAndSaveCafeteria();
+        System.out.println("Printing all the service");
 
     }
 }

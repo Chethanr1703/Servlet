@@ -1,4 +1,8 @@
-package com.xworkz.coffeejsp.coffee;
+package com.xworkz.coffeejsp.servlet;
+
+import com.xworkz.coffeejsp.dto.CoffeeDTO;
+import com.xworkz.coffeejsp.service.CoffeeService;
+import com.xworkz.coffeejsp.service.impl.CoffeeServiceImpl;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -31,5 +35,12 @@ public class CoffeeServlet extends HttpServlet {
        RequestDispatcher requestDispatcher = req.getRequestDispatcher("CoffeeResult.jsp");
         requestDispatcher.forward(req,resp);
        System.out.println("res and resp are dispatched to CoffeeResult.JSP");
+
+       System.out.println("Creating and Printing DTO");
+       CoffeeDTO coffeeDTO = new CoffeeDTO(type,Double.parseDouble(price),Integer.parseInt( quantity),farmer,location);
+       System.out.println("Coffee DTO "+coffeeDTO);
+       CoffeeService coffeeService = new CoffeeServiceImpl(coffeeDTO);
+        coffeeService.validateAndSave(coffeeDTO);
+
    }
 }

@@ -1,4 +1,8 @@
-package com.xworkz.coffeejsp.customer;
+package com.xworkz.coffeejsp.servlet;
+
+import com.xworkz.coffeejsp.dto.CustomerDetailsDTO;
+import com.xworkz.coffeejsp.service.CustomerService;
+import com.xworkz.coffeejsp.service.impl.CustomerServiceImpl;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -29,5 +33,12 @@ public class CustomerServlet extends HttpServlet {
 
         RequestDispatcher requestDispatcher = req.getRequestDispatcher("CustomerResult.jsp");
         requestDispatcher.forward(req,resp);
+
+        CustomerDetailsDTO customerDetailsDTO = new CustomerDetailsDTO(name,Long.parseLong(phone),flovour,Integer.parseInt(qty),payment );
+
+        System.out.println("Customer Details is   :   "+customerDetailsDTO);
+
+        CustomerService customerService = new CustomerServiceImpl();
+        customerService.validateAndSaveCustomerDetails();
     }
 }

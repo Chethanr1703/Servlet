@@ -1,4 +1,8 @@
-package com.xworkz.coffeejsp.customerfeedback;
+package com.xworkz.coffeejsp.servlet;
+
+import com.xworkz.coffeejsp.dto.CustomerFeedbackDTO;
+import com.xworkz.coffeejsp.service.CustomerFeedbackService;
+import com.xworkz.coffeejsp.service.impl.CustomerFeedbackServiceImpl;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -26,6 +30,12 @@ public class CustomerFeedbackServlet extends HttpServlet {
 
         RequestDispatcher requestDispatcher = req.getRequestDispatcher("CustomerFeedbackResult.jsp");
         requestDispatcher.forward(req,resp);
+
+        CustomerFeedbackDTO customerFeedbackDTO = new CustomerFeedbackDTO(name,email,comments,Integer.parseInt(rating));
+        System.out.println("Customer Feedback DTO :   "+customerFeedbackDTO);
+
+        CustomerFeedbackService customerFeedbackService = new CustomerFeedbackServiceImpl();
+        customerFeedbackService.validateAndSaveCustomerFeedback();
 
 
     }

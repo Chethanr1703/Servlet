@@ -1,4 +1,8 @@
-package com.xworkz.coffeejsp.coffeeland;
+package com.xworkz.coffeejsp.servlet;
+
+import com.xworkz.coffeejsp.dto.CoffeeLandDTO;
+import com.xworkz.coffeejsp.service.CoffeeLandService;
+import com.xworkz.coffeejsp.service.impl.CoffeeLandServiceImpl;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -34,5 +38,11 @@ public class CoffeeLandServlet extends HttpServlet {
 
 
         requestDispatcher.forward(req,resp);
+
+        CoffeeLandDTO coffeeLandDTO = new CoffeeLandDTO(size,Long.parseLong(plant),Long.parseLong(yield),Double.parseDouble(expenditure),Double.parseDouble( profit),Long.parseLong(fertilizer));
+        CoffeeLandService coffeeLandService = new CoffeeLandServiceImpl(coffeeLandDTO);
+        coffeeLandService.validateAndSaveCoffeeLand();
+        System.out.println("Coffee Land DTO :   "+coffeeLandDTO);
+
     }
 }

@@ -20,7 +20,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Size Of Land</label>
-                        <input type="number" class="form-control" name="size" required>
+                        <input type="text" class="form-control" name="size" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Total Plants</label>
