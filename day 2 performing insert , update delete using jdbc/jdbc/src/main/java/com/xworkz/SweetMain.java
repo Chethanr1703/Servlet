@@ -1,10 +1,7 @@
 package com.xworkz;
 
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 
 public class SweetMain {
@@ -135,6 +132,125 @@ public class SweetMain {
                 System.out.println("rowsAffected--> "+ executeDelete2);
 
                 System.out.println("DELETE ended");
+
+                System.out.println("fetching started");
+                System.out.println("fetch all the rows");
+                String fetch = "SELECT * from Sweet_info";
+                ResultSet resultSet = statement.executeQuery(fetch);
+                while (resultSet.next()) {
+                    System.out.println(resultSet.getInt(1) + "  " +
+                            resultSet.getString(2) + "  " +
+                            resultSet.getString(3) + "  " +
+                            resultSet.getString(4) + "  " +
+                            resultSet.getString(5) + "   " +
+                            resultSet.getString(6) + "   " +
+                            resultSet.getString(7));
+                }
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  one row ");
+                String fetch1 = "SELECT * from Sweet_info where sweet_id = 5";
+                ResultSet resultSet1 = statement.executeQuery(fetch1);
+                while (resultSet1.next()){
+                    System.out.println(resultSet1.getInt(1) + "  " +
+                            resultSet1.getString(2) + "  " +
+                            resultSet1.getString(3) + "  " +
+                            resultSet1.getString(4) + "  " +
+                            resultSet1.getString(5) + "   " +
+                            resultSet1.getString(6) + "   " +
+                            resultSet1.getString(7));
+                }
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  one row one column");
+                String fetch2 = "Select Sweet_name from Sweet_info where sweet_id=6";
+                ResultSet resultSet2 = statement.executeQuery(fetch2);
+                while (resultSet2.next()) {
+                    System.out.println("Sweet Name -->" + resultSet2.getString("Sweet_name"));
+                }
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  two row ");
+                String fetch3 = "Select Sweet_name from Sweet_info where Sweet_id=10 OR Sweet_name ='barfi'";
+                ResultSet resultSet3 = statement.executeQuery(fetch3);
+                while (resultSet3.next()) {
+                    System.out.println("Sweet Name -->" + resultSet3.getString("sweet_name"));
+                }
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  three row ");
+                String fetch4 = "Select Sweet_name from Sweet_info where Sweet_id=32 OR Sweet_name='barfi' oR sweet_name  = 'BananaHalwa'";
+                ResultSet resultSet4 = statement.executeQuery(fetch4);
+                while (resultSet4.next()) {
+                    System.out.println("Sweet Name -->" + resultSet4.getString("Sweet_name"));
+                }
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  all row one column");
+                String fetch5 ="SELECT Sweet_name from Sweet_info ";
+                ResultSet resultSet5 = statement.executeQuery(fetch5);
+                while (resultSet5.next()) {
+                    System.out.println("Sweet Name -->" + resultSet5.getString("sweet_name"));
+                }
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  distinct");
+                String fetch6 = "SELECT distinct shop_name from sweet_info";
+                ResultSet resultSet6 = statement.executeQuery(fetch6);
+                while (resultSet6.next())
+                {
+                    System.out.println(resultSet6.getString("shop_name"));
+                }
+
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  count");
+                String fetch7= "SELECT count(*) from sweet_info";
+                ResultSet resultSet7 = statement.executeQuery(fetch7);
+                while (resultSet7.next()){
+                    System.out.println(resultSet7.getInt(1));
+                }
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  latest");
+                String fetch8 ="SELECT * from sweet_info order by sweet_id limit 1";
+                ResultSet resultSet8 = statement.executeQuery(fetch8);
+                while (resultSet8.next()) {
+                    System.out.println(resultSet8.getInt(1) + "  " +
+                            resultSet8.getString(2) + "  " +
+                            resultSet8.getString(3) + "  " +
+                            resultSet8.getString(4) + "  " +
+                            resultSet8.getString(5) + "   " +
+                            resultSet8.getString(6) + "   " +
+                            resultSet8.getString(7));
+                }
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  oldest");
+                String fetch10 ="SELECT * from street order by street_id desc limit 1";
+                ResultSet resultSet10 = statement.executeQuery(fetch10);
+                while (resultSet10.next()){
+                    System.out.println(resultSet10.getInt(1) + "  " +
+                            resultSet10.getString(2) + "  " +
+                            resultSet10.getString(3) + "  " +
+                            resultSet10.getString(4) + "  " +
+                            resultSet10.getString(5) + "   " +
+                            resultSet10.getString(6) + "   " +
+                            resultSet10.getString(7));
+                }
+
+                System.out.println("-------------------------------------------");
+                System.out.println("fetch  all row order by id des");
+                String fetch9 ="SELECT * from sweet_info order by sweet_id  desc";
+                ResultSet resultSet9 = statement.executeQuery(fetch9);
+                while (resultSet9.next()) {
+                    System.out.println(resultSet9.getInt(1) + "  " +
+                            resultSet9.getString(2) + "  " +
+                            resultSet9.getString(3) + "  " +
+                            resultSet9.getString(4) + "  " +
+                            resultSet9.getString(5) + "   " +
+                            resultSet9.getString(6) + "   " +
+                            resultSet9.getString(7));
+                }
+
+
 
             } catch (SQLException e) {
                 e.printStackTrace();

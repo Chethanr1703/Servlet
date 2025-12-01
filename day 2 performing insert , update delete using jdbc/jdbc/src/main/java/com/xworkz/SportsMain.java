@@ -144,6 +144,86 @@ public class SportsMain {
                 String sportName = resultSet3.getString("sport_name");
                 System.out.println("Sport Name  --  "+sportName);
             }
+            System.out.println("-------------------------------------------------------------------");
+
+            System.out.println("fetch one column All the row");
+            String fetch4 = "Select sport_name from sports";
+            ResultSet resultSet4 = statement.executeQuery(fetch4);
+            while (resultSet4.next()){
+                String sport_name = resultSet4.getString("sport_name");
+                System.out.println(" sport Name  -->"+sport_name);
+            }
+            System.out.println("------------------------------------------------------------------");
+            System.out.println("fetch distinct sport name by origin_country ");
+            String country = "Select Distinct origin_country from sports ";
+            ResultSet resultSet5 = statement.executeQuery(country);
+            int count =1;
+            while (resultSet5.next()){
+//                String sport_name = resultSet5.getString("sport_name");
+
+                String origin_country = resultSet5.getString("origin_country");
+
+                System.out.println( count++ +"  "+origin_country);
+            }
+            System.out.println("---------------------------------------------");
+            System.out.println("counting all the column");
+
+            String fetch6 = "Select count(*) from sports";
+            ResultSet resultSet6 = statement.executeQuery(fetch6);
+            while (resultSet6.next()){
+                int count1 = resultSet6.getRow();
+                System.out.println(count1);
+            }
+            System.out.println(" ============================================");
+            System.out.println("SELECT all th rows order by id");
+            String fetch7 = "SELECT * from sports order by sport_id desc";
+            ResultSet resultSet7 = statement.executeQuery(fetch7);
+            while (resultSet7.next()){
+                int sport_id = resultSet7.getInt("sport_id");
+                String sport_name = resultSet7.getString("sport_name");
+                String category = resultSet7.getString("category");
+                System.out.println(sport_id+"  "+sport_name+"  "+category);
+            }
+            System.out.println("===========================");
+            System.out.println("Group by category");
+            String fetch8 = "SELECT category,count(*) from sports Group by category";
+            ResultSet resultSet8 = statement.executeQuery(fetch8);
+            while (resultSet8.next()){
+//                String sport_name = resultSet8.getString("sport_name");
+                String category = resultSet8.getString("category");
+                System.out.println(category);
+            }
+
+            System.out.println("  ===================================");
+            System.out.println("find oddest");
+            String odd = "SELECT sport_name, year_established from sports order by year_established desc limit 1";
+            ResultSet resultSet9 = statement.executeQuery(odd);
+            while (resultSet9.next()){
+                String name = resultSet9.getString("sport_name");
+                int year = resultSet9.getInt("year_established");
+                System.out.println(name+"  "+year);
+            }
+            System.out.println("======================================");
+            System.out.println("Selecting sport which has less no of player");
+            String fetch10 ="Select * from sports where number_of_players < 5 limit 5";
+            ResultSet resultSet10 = statement.executeQuery(fetch10);
+            while (resultSet10.next()){
+                int sport_id = resultSet10.getInt("sport_id");
+                String sport_name = resultSet10.getString("sport_name");
+                int noOfPlayer= resultSet10.getInt("number_of_players");
+                System.out.println(sport_id+"  "+sport_name+"  "+noOfPlayer);
+            }
+//            System.out.println("======================================");
+//            System.out.println("Selecting sport which has less no of player");
+//            String fetch11 ="Select max(number_of_players) from sports limit 5";
+//            ResultSet resultSet11 = statement.executeQuery(fetch11);
+//            while (resultSet11.next()){
+//                int sport_id = resultSet11.getInt("sport_id");
+//                String sport_name = resultSet11.getString("sport_name");
+//                int noOfPlayer= resultSet11.getInt("number_of_players");
+//                System.out.println(sport_id+"  "+sport_name+"  "+noOfPlayer);
+//            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
