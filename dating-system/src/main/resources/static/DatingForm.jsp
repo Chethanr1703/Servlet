@@ -11,10 +11,11 @@
         body {
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             font-family: 'Segoe UI', sans-serif;
-            background:  #d63384;;
+            background: #d63384;
+            padding-top: 80px; /* so form doesn't hide behind navbar */
         }
 
         .card {
@@ -47,10 +48,10 @@
     <script>
         function validateForm() {
             const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
+            const phone = document.getElementById("number").value.trim();
             const email = document.getElementById("email").value.trim();
 
-            const age = document..getElementById("number").value.trim();
+            const age = document.getElementById("age").value.trim();
             const gender = document.querySelector("input[name='gender']:checked");
 
             const location = document.getElementById("location").value;
@@ -80,17 +81,40 @@
 
 <body oninput="validateForm()" onchange="validateForm()">
 
+<!-- ✅ NAVBAR ADDED HERE -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">LoveMeet</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="DatingForm.jsp">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="">Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="">Matches</a></li>
+                <li class="nav-item"><a class="nav-link" href="SearchForm1.jsp">Search By Name</a></li>
+                <li class="nav-item"><a class="nav-link" href="SearchForm.jsp">Search</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- END NAVBAR -->
+
+
 <div class="card">
     <h1>Dating Registration</h1>
 
     <form action="dating-register" method="post">
 
-
         <div class="mb-3">
             <label class="form-label">Full Name</label>
             <input type="text" class="form-control" id="name" name="name" required>
         </div>
-
 
         <div class="mb-3">
             <label class="form-label">Phone No</label>
@@ -117,6 +141,7 @@
                 </div>
             </div>
         </div>
+
         <div class="mb-3">
             <label class="form-label">Age</label>
             <input type="number" class="form-control" id="age" name="age" required>
@@ -138,8 +163,6 @@
                 <option>Chennai</option>
             </select>
         </div>
-
-
 
         <div class="mb-3">
             <label class="form-label">Type of Relation</label>

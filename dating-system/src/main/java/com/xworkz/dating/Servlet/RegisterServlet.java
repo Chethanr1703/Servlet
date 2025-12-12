@@ -6,6 +6,7 @@ import com.xworkz.dating.exception.DataInValidException;
 import com.xworkz.dating.exception.DataNotSavedException;
 import com.xworkz.dating.service.ServiceValidateForm;
 import com.xworkz.dating.service.impl.ServiceValidateFormImpl;
+import lombok.val;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -36,23 +37,20 @@ public class RegisterServlet extends HttpServlet {
         try{
             System.out.println("Validating DTO");
             serviceValidateForm.serviceValidateForm(formDTO);
-            req.setAttribute("Name",name);
-            req.setAttribute("PhoneNo",phoneNo);
-            req.setAttribute("Gender",gender);
-            req.setAttribute("Age",age);
-            req.setAttribute("Email",email);
-            req.setAttribute("Location",location);
-            req.setAttribute("TypeOfRelation",typeOfRelation);
+            req.setAttribute("dto",formDTO);
+
             req.setAttribute("Success","All Data is Valid");
+            req.getRequestDispatcher("FormResult.jsp").forward(req,resp);
 
 
         } catch (DataInValidException | DataNotSavedException e) {
             System.out.println("Data is Not Valid");
             req.setAttribute("fail","Data is Invalid");
+            req.getRequestDispatcher("DatingForm.jsp").forward(req,resp);
 
             e.printStackTrace();
         }
-        req.getRequestDispatcher("FormResult.jsp").forward(req,resp);
+
 
 
     }

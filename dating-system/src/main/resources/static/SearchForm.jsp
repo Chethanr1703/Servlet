@@ -24,12 +24,29 @@
     </style>
 </head>
 <body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">LoveMeet</a>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="DatingForm.jsp">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="">Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="">Matches</a></li>
+                <li class="nav-item"><a class="nav-link" href="SearchForm1.jsp">SearchByName</a></li>
+                <li class="nav-item"><a class="nav-link" href="SearchForm.jsp">Search</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
 <div class="form-container">
     <h2> Form Search</h2>
     <form action="dating-register" method="get">
         <div class="mb-3">
             <label for="number" class="form-label">Phone Number:</label>
-            <input type="number" class="form-control" name="phoneNo" id="number">
+            <input type="number" class="form-control" name="phoneNo" id="number" >
         </div>
         <div class="container">
             <div class="row">

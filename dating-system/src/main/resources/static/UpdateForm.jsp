@@ -83,7 +83,7 @@
 <div class="card">
     <h1>Dating Registration</h1>
 
-    <form action="dating-register" method="get">
+    <form action="updateForm" method="post">
 
 
         <div class="mb-3">
@@ -94,7 +94,7 @@
 
         <div class="mb-3">
             <label class="form-label">Phone No</label>
-            <input type="number" class="form-control" id="number" name="phoneNo" value="${editDTO.phoneNo}" required>
+            <input type="number" class="form-control" id="number" name="phoneNo" value="${editDTO.phoneNo}" readonly="readonly"required>
         </div>
 
 
@@ -105,18 +105,18 @@
 
             <div class="d-flex gap-4">
                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="gender" value="${Male}" id="genderMale" value="Others" ${editDTO.gender == 'Male' ? 'checked' : ''}>
+                    <input class="form-check-input" type="radio" name="gender" value="Male" id="genderMale" >
                     <label class="form-check-label" for="genderMale">Male</label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="gender" value="${Female}" id="genderFemale" value="Others" ${editDTO.gender == 'Female' ? 'checked' : ''}>
+                    <input class="form-check-input" type="radio" name="gender" value="Female" id="genderFemale" >
                     <label class="form-check-label" for="genderFemale">Female</label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="radio" name="gender"  id="genderOther" value="Others" ${editDTO.gender == 'Others' ? 'checked' : ''}>
-                    <label class="form-check-label" for="genderOther">Other</label>
+                    <input class="form-check-input" type="radio" name="gender" value="other"  id="genderOther">
+                    <label class="form-check-label" for="genderOther" >Other</label>
                 </div>
             </div>
         </div>

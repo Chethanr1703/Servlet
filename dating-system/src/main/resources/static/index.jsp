@@ -38,11 +38,11 @@
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
             <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="index.jsp">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="DatingForm.jsp">Register</a></li>
                 <li class="nav-item"><a class="nav-link" href="">Login</a></li>
                 <li class="nav-item"><a class="nav-link" href="">Matches</a></li>
-                <li class="nav-item"><a class="nav-link" href="">Update</a></li>
+                <li class="nav-item"><a class="nav-link" href="SearchForm1.jsp">SearchName</a></li>
                 <li class="nav-item"><a class="nav-link" href="SearchForm.jsp">Search</a></li>
             </ul>
         </div>

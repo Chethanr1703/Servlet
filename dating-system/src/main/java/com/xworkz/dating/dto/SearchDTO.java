@@ -9,4 +9,13 @@ import lombok.*;
 @ToString
 public class SearchDTO {
     private long phoneNo;
+    private  String name;
+
+    public SearchDTO(long phoneNo){
+        this.phoneNo=phoneNo;
+    }
+
+   public SearchDTO(String name){
+       this.name=name;
+   }
 }
